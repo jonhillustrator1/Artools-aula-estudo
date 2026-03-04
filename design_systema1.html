@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Design System A1 - Digital Architect x Gemini</title>
+    <!-- Assets based on original template references -->
+    <script src="assets/templates/digital-architect.aura.build/assets/resource_3fa48481346f.js"></script>
+    <script src="assets/templates/digital-architect.aura.build/assets/iconify-icon_d39ffc6e4c56.js"></script>
+    <link href="assets/templates/digital-architect.aura.build/assets/css2_19fd9cc6b396.css" rel="stylesheet" />
+    <style>
+        :root {
+            /* DA Light Theme Base */
+            --bg-da: #EAEAE5;
+            --text-da: #1C1C1C;
+            --stone-900: #1c1917;
+            --stone-500: #78716c;
+            --stone-300: #d6d3d1;
+            /* Gemini accents adapted for light mode */
+            --accent-glow: rgba(0, 0, 0, 0.05);
+            /* inverted glow */
+            --shimmer-color: rgba(28, 25, 23, 0.15);
+            /* dark shimmer */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-da);
+            color: var(--text-da);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ------------------------------------- */
+        /* BASE ANIMATIONS (from Digital Architect) */
+        /* ------------------------------------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-reveal-wrapper {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: bottom;
+        }
+
+        .text-reveal-content {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            display: block;
+        }
+
+        .reveal-active .text-reveal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-500 {
+            transition-delay: 0.5s;
+        }
+
+        .delay-700 {
+            transition-delay: 0.7s;
+        }
+
+        /* ------------------------------------- */
+        /* GEMINI EFFECTS ADAPTED TO LIGHT MODE  */
+        /* ------------------------------------- */
+
+        /* Shimmer Button Effect (Inverted) */
+        @keyframes shimmer-dark {
+            from {
+                transform: translateX(-100%) skewX(-15deg);
+            }
+
+            to {
+                transform: translateX(200%) skewX(-15deg);
+            }
+        }
+
+        @keyframes spin-slow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: var(--stone-900);
+            color: white;
+            border-radius: 9999px;
+            padding: 0.75rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%) skewX(-15deg);
+            opacity: 0;
+        }
+
+        .btn-shimmer:hover::before {
+            opacity: 1;
+            animation: shimmer-dark 1.5s infinite;
+        }
+
+        .btn-shimmer-outline {
+            position: relative;
+            border-radius: 9999px;
+            padding: 2px;
+            /* Border thickness */
+            background: var(--stone-900);
+            display: inline-flex;
+            background-clip: padding-box;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-shimmer-outline:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-shimmer-outline .inner {
+            background: #EAEAE5;
+            color: var(--stone-900);
+            border-radius: 9999px;
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+
+        .btn-shimmer-outline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300%;
+            height: 300%;
+            background: conic-gradient(from 0deg, transparent 0 340deg, var(--stone-900) 360deg);
+            animation: spin-slow 2s linear infinite;
+            z-index: 0;
+        }
+
+        /* Animated Grid Background */
+        .bg-grid-animated {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
+            animation: pan-grid 20s linear infinite;
+        }
+
+        @keyframes pan-grid {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 40px;
+            }
+        }
+
+        /* Flashlight/Glow Effect (Subtle Dark on Light) */
+        .glow-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, background 0.3s ease;
+            overflow: hidden;
+        }
+
+        .glow-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                    rgba(0, 0, 0, 0.03),
+                    transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .glow-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Floating Animation */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Nav Load */
+        .nav-load {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.8s ease-out;
+        }
+
+        .nav-load.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        iconify-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+        }
+
+        /* Perspective Cards (Gemini style) */
+        .perspective-container {
+            perspective: 1000px;
+        }
+
+        .perspective-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .perspective-card:hover {
+            transform: rotateX(5deg) rotateY(-5deg) scale(1.02);
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom selection */
+        ::selection {
+            background-color: var(--stone-900);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen pb-10">
+
+    <!-- Ambient animated noise/grid background over the whole page -->
+    <div class="fixed inset-0 bg-grid-animated pointer-events-none z-0 opacity-50"></div>
+
+    <!-- Main Container -->
+    <div
+        class="max-w-[1400px] mx-auto border-x border-stone-300 relative bg-[#EAEAE5]/90 backdrop-blur-sm z-10 shadow-2xl">
+
+        <!-- Vertical Grid Guide Lines (DA Style) -->
+        <div class="absolute inset-0 pointer-events-none grid grid-cols-1 md:grid-cols-12 gap-0 z-0 h-full w-full">
+            <div class="hidden md:block md:col-span-3 border-r border-stone-300/40 h-full"></div>
+            <div class="hidden md:block md:col-span-6 border-r border-stone-300/40 h-full"></div>
+            <div class="hidden md:block md:col-span-3 h-full"></div>
+        </div>
+
+        <!-- Navigation -->
+        <header class="relative z-50 border-b border-stone-300 sticky top-0 bg-[#EAEAE5]/80 backdrop-blur-md nav-load">
+            <div class="flex justify-between items-center px-4 md:px-6 py-5">
+                <div class="flex items-center gap-6">
+                    <a class="text-xs font-medium tracking-widest uppercase hover:text-stone-500 transition-colors"
+                        href="#typography">Typography</a>
+                    <a class="text-xs font-medium tracking-widest uppercase hover:text-stone-500 transition-colors"
+                        href="#colors">Colors</a>
+                    <a class="text-xs font-medium tracking-widest uppercase hidden md:block hover:text-stone-500 transition-colors"
+                        href="#components">Components</a>
+                </div>
+                <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-8 h-8 rounded-full border border-stone-900 flex items-center justify-center group-hover:bg-stone-900 group-hover:text-white transition-all duration-500">
+                        <iconify-icon class="text-xl group-hover:rotate-180 transition-transform duration-700"
+                            icon="solar:swr-bold-duotone"></iconify-icon>
+                    </div>
+                    <span class="font-bold tracking-tighter text-lg">SYSTEM.A1</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a class="text-xs font-medium tracking-widest uppercase hidden md:block hover:text-stone-500 transition-colors"
+                        href="#icons">Icons</a>
+                    <a class="text-xs font-medium tracking-widest uppercase hover:text-stone-500 transition-colors"
+                        href="#motion">Motion</a>
+                    <a class="text-xs font-medium tracking-widest uppercase hover:text-stone-500 transition-colors"
+                        href="#">Download</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 0) Hero Splash (Combined DA & Gemini) -->
+        <section
+            class="relative z-10 border-b border-stone-300 min-h-[700px] flex flex-col justify-center overflow-hidden">
+            <!-- Background Parallax Image with Blend Mode -->
+            <div class="absolute inset-0 z-0 opacity-[0.03] grayscale mix-blend-multiply">
+                <img class="w-full h-full object-cover parallax-img" data-speed="0.05"
+                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" />
+            </div>
+
+            <!-- Central Content -->
+            <div class="relative z-20 px-8 md:px-20 py-20 text-center flex flex-col items-center">
+                <!-- Floating Gemini Icon -->
+                <div
+                    class="w-20 h-20 bg-white border border-stone-200 shadow-xl rounded-2xl flex items-center justify-center mb-12 animate-float reveal">
+                    <iconify-icon class="text-4xl text-stone-900" icon="solar:planet-3-bold-duotone"></iconify-icon>
+                </div>
+
+                <!-- Masked Text Reveal (DA Style) -->
+                <h1 class="text-6xl md:text-[8rem] font-semibold tracking-tighter leading-[0.9] text-stone-900"
+                    id="hero-title">
+                    <span class="text-reveal-wrapper"><span
+                            class="text-reveal-content text-stone-900">Digital</span></span><br />
+                    <span class="text-reveal-wrapper"><span
+                            class="text-reveal-content delay-200 text-stone-400">Architecture.</span></span>
+                </h1>
+
+                <p
+                    class="mt-8 text-lg md:text-xl text-stone-500 max-w-2xl mx-auto reveal delay-400 font-light mix-blend-multiply">
+                    A premium design system bridging the minimalist elegance of brutalist type with advanced motion
+                    physics and micro-interactions.
+                </p>
+
+                <!-- Gemini Shimmer Buttons -->
+                <div class="mt-12 flex items-center gap-6 reveal delay-500">
+                    <button class="btn-shimmer shadow-lg shadow-stone-900/10 hover:shadow-xl hover:-translate-y-1">
+                        Explore Components
+                        <iconify-icon icon="solar:arrow-right-line-duotone" class="text-xl"></iconify-icon>
+                    </button>
+
+                    <div class="btn-shimmer-outline">
+                        <a href="#typography" class="inner">
+                            View Typography
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex items-center gap-4 reveal delay-700">
+                    <span
+                        class="px-4 py-1.5 border border-stone-300 bg-white/50 rounded-full text-xs font-mono uppercase tracking-widest backdrop-blur-md">React</span>
+                    <span
+                        class="px-4 py-1.5 border border-stone-300 bg-white/50 rounded-full text-xs font-mono uppercase tracking-widest backdrop-blur-md">Figma</span>
+                    <span
+                        class="px-4 py-1.5 border border-stone-300 bg-white/50 rounded-full text-xs font-mono uppercase tracking-widest backdrop-blur-md">HTML/CSS</span>
+                </div>
+            </div>
+
+            <!-- Absolute Stats (DA Style moved to bottom corners) -->
+            <div class="absolute bottom-10 left-10 reveal delay-700 hidden md:block">
+                <h2 class="text-4xl font-medium tracking-tighter">140+</h2>
+                <span class="text-[10px] font-mono text-stone-500 mt-1 block tracking-widest uppercase">Variables</span>
+            </div>
+            <div class="absolute bottom-10 right-10 reveal delay-700 hidden md:flex items-end gap-3 text-right">
+                <span
+                    class="text-[10px] font-mono text-stone-500 mt-1 block tracking-widest uppercase mb-1">Status</span>
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <h2 class="text-xl font-medium tracking-tighter">v.1.0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee / Divider (Gemini Infinite Loop adapted) -->
+        <div class="border-b border-stone-300 overflow-hidden py-6 bg-stone-200/50 backdrop-blur-sm z-20 relative">
+            <div class="marquee-container">
+                <div class="marquee-content items-center">
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:star-fall-line-duotone"></iconify-icon> Premium Aesthetics</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:code-square-line-duotone"></iconify-icon> Clean Code</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:magic-stick-3-line-duotone"></iconify-icon> Motion Physics</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:box-minimalistic-line-duotone"></iconify-icon> Atomic Components</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                </div>
+                <!-- Duplicate -->
+                <div class="marquee-content items-center">
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:star-fall-line-duotone"></iconify-icon> Premium Aesthetics</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:code-square-line-duotone"></iconify-icon> Clean Code</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:magic-stick-3-line-duotone"></iconify-icon> Motion Physics</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                    <span
+                        class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mx-8 flex items-center gap-2"><iconify-icon
+                            icon="solar:box-minimalistic-line-duotone"></iconify-icon> Atomic Components</span>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mx-8">•</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial load styles
+            setTimeout(() => {
+                document.querySelector('header').classList.add('loaded');
+            }, 100);
+
+            setTimeout(() => {
+                const heroTitle = document.getElementById('hero-title');
+                if (heroTitle) heroTitle.classList.add('reveal-active');
+            }, 400);
+
+            // Scroll Observer (DA setup)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        const textWrappers = entry.target.querySelectorAll('.text-reveal-wrapper');
+                        if (textWrappers.length > 0 || entry.target.classList.contains('text-reveal-wrapper')) {
+                            entry.target.classList.add('reveal-active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Setup flashlight glow card tracking
+            document.querySelectorAll('.glow-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // Parallax
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                document.querySelectorAll('.parallax-img').forEach((el) => {
+                    const speed = el.dataset.speed || 0.1;
+                    el.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

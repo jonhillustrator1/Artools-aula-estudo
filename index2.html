@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Signature - Luxury Pen</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        stone: {
+                            100: '#F5F5F4',
+                            200: '#EAEAE5',
+                            300: '#D6D3D1',
+                            400: '#A8A29E',
+                            500: '#78716C',
+                            600: '#57534E',
+                            800: '#292524',
+                            900: '#1C1C1C',
+                        },
+                        accent: '#ccff00',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        body {
+            background-color: #EAEAE5;
+            color: #1C1C1C;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture from Design System */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Transparent Lettering */
+        .transparent-text-dark {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(28, 28, 28, 1);
+        }
+
+        /* Lenis Scroll Base Styles */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        /* Video Scroll Scrubbing Containers */
+        .hero-container {
+            height: 400vh;
+            /* Long scroll for video animation */
+            position: relative;
+        }
+
+        .sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Responsive fit */
+            opacity: 0.85;
+            /* Blend slightly with background */
+            mix-blend-mode: multiply;
+            /* Optional: creative blend mode for luxury feel */
+            transform: translateZ(0);
+            /* Força aceleração de GPU para evitar engasgos */
+            will-change: transform, filter;
+            /* Indica ao navegador o que será otimizado */
+        }
+
+        /* Interface Overlay Layers */
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1440px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .ui-element {
+            pointer-events: auto;
+            /* Enable clicks on buttons and text */
+        }
+
+        /* Entry Animation Initial State */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Flashlight / Beam Button from Design System */
+        .beam-button {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 9999px;
+            padding: 1px;
+            line-height: none;
+        }
+
+        .beam-button::before {
+            content: "";
+            position: absolute;
+            inset: -1000%;
+            animation: spin 3s linear infinite;
+            background: conic-gradient(from 0deg, transparent 0 340deg, rgba(28, 28, 28, 1) 360deg);
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-stone-800 selection:text-white pb-20">
+
+    <!-- Subtle noise texture overlay -->
+    <div class="noise"></div>
+
+    <!-- MAIN SCROLL CONTAINER -->
+    <main class="hero-container" id="hero-scroll">
+        <!-- STICKY WRAPPER (Locks on screen) -->
+        <div class="sticky-wrapper">
+
+            <!-- Video Element -->
+            <div class="video-container">
+                <!-- Fallback to cover just in case -->
+                <video id="produto-video" preload="auto" muted playsinline>
+                    <source src="assets/raw_files/video2.mp4" type="video/mp4">
+                    Seu navegador não suporta a tag de vídeo.
+                </video>
+            </div>
+
+            <!-- Content Area - Left & Right -->
+            <div class="ui-layer">
+
+                <!-- Left: Title, Text & CTA -->
+                <div class="w-full md:w-5/12 flex flex-col justify-center h-full ui-element">
+                    <span
+                        class="reveal-item text-xs font-mono uppercase tracking-widest text-stone-500 mb-6 block">Coleção
+                        Masterpiece .01</span>
+
+                    <h1
+                        class="reveal-item text-6xl md:text-[7.5rem] font-semibold tracking-tighter leading-[0.85] text-stone-900 mb-8">
+                        Lumina<br>
+                        <span class="transparent-text-dark">Edition</span>
+                    </h1>
+
+                    <p class="reveal-item text-base text-stone-600 mb-12 max-w-sm font-sans leading-relaxed">
+                        A união perfeita entre fluidez orgânica e precisão de engenharia. Esculpida em proporção áurea
+                        para uma experiência tátil incomparável.
+                    </p>
+
+                    <div class="reveal-item flex gap-6 mt-4">
+                        <button class="beam-button group shadow-lg shadow-stone-400/20">
+                            <span
+                                class="relative flex h-full w-full items-center rounded-full bg-stone-900 hover:bg-stone-800 transition-colors px-8 py-4">
+                                <span
+                                    class="relative z-10 text-sm font-medium tracking-widest uppercase text-white">Descobrir
+                                    Linha</span>
+                                <iconify-icon
+                                    class="relative z-10 ml-4 text-xl text-[#ccff00] group-hover:translate-x-1 transition-transform"
+                                    icon="solar:arrow-right-line-duotone"></iconify-icon>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Technical Details -->
+                <div class="hidden md:flex flex-col justify-center h-full gap-16 ui-element items-end text-right">
+
+                    <div class="reveal-item">
+                        <span
+                            class="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-500 mb-2 border-b border-stone-300 pb-1">Corpo</span>
+                        <span class="block text-sm font-mono font-medium text-stone-900 mt-2">Titânio Aeroespacial
+                            G5</span>
+                    </div>
+
+                    <div class="reveal-item">
+                        <span
+                            class="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-500 mb-2 border-b border-stone-300 pb-1">Exclusividade</span>
+                        <span class="block text-sm font-mono font-medium text-stone-900 mt-2">Sistema Tinteiro
+                            Selado</span>
+                    </div>
+
+                    <div class="reveal-item">
+                        <span
+                            class="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-500 mb-2 border-b border-stone-300 pb-1">Pena</span>
+                        <span class="block text-sm font-mono font-medium text-stone-900 mt-2">Ouro 18K + Ródio
+                            Negro</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-center ui-element reveal-item">
+                <span class="block text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500 mb-2">Explore</span>
+                <iconify-icon class="text-xl text-stone-400 animate-bounce"
+                    icon="solar:mouse-circle-line-duotone"></iconify-icon>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dependencies via CDN -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Register GSAP Plugin
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Setup Smooth Scroll (Lenis)
+            const lenis = new Lenis({
+                duration: 2.0, // Aumentado para um scroll mais "flutuante" e longo
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 0.75, // Torna a rolagem no mouse mais compassada
+                smoothTouch: true, // Suaviza o toque nas telas mobile
+                touchMultiplier: 1.5,
+                infinite: false,
+            });
+
+            // Keep GSAP ScrollTrigger in sync with Lenis
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+            gsap.ticker.lagSmoothing(0);
+
+            // 2. Entrance Animations (Fade in + Slide up)
+            const revealItems = document.querySelectorAll('.reveal-item');
+            gsap.to(revealItems, {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.3
+            });
+
+            // 3. Apple-style Video Scroll-Scrubbing Setup
+            const video = document.getElementById('produto-video');
+
+            // Function to bind scroll to video time
+            function initVideoScroll() {
+                // Remove loading state if any
+                video.pause();
+
+                let tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "#hero-scroll",
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 1.5, // 1.5s smoothing effect - Isso cria uma inércia que disfarça perfeitamente qualquer engasgo de loading dos frames do vídeo.
+                    }
+                });
+
+                // Scrub the video time based on scroll progress
+                tl.fromTo(video,
+                    { currentTime: 0 },
+                    { currentTime: video.duration || 1, ease: "none" }
+                );
+
+                // Parallax/Fade out effect for the texts as we scroll deep
+                gsap.to('.ui-layer', {
+                    scrollTrigger: {
+                        trigger: "#hero-scroll",
+                        start: "top top",
+                        end: "bottom center",
+                        scrub: true,
+                    },
+                    y: -100,
+                    opacity: 0,
+                    ease: "none"
+                });
+            }
+
+            // We must wait for the video metadata to know the duration
+            if (video.readyState >= 1) {
+                initVideoScroll();
+            } else {
+                video.addEventListener('loadedmetadata', initVideoScroll);
+            }
+
+            // For mobile constraints or fallback
+            video.addEventListener('error', function () {
+                console.error("Erro ao carregar o vídeo. Verifique o caminho:", video.currentSrc);
+            });
+        });
+    </script>
+</body>
+
+</html>
