@@ -121,15 +121,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* Responsive fit */
             opacity: 0.85;
-            /* Blend slightly with background */
             mix-blend-mode: multiply;
-            /* Optional: creative blend mode for luxury feel */
-            transform: translateZ(0);
-            /* Força aceleração de GPU para evitar engasgos */
-            will-change: transform, filter;
-            /* Indica ao navegador o que será otimizado */
+
+            /* Extreme Performance Optimizations */
+            transform: translateZ(0) perspective(1px);
+            /* Força aceleração 3D */
+            backface-visibility: hidden;
+            /* Reduz peso de repintura */
+            will-change: transform, opacity;
+            /* Evita sub-pixel rendering e thrashing da placa de vídeo */
+            filter: drop-shadow(0px 0px 0px transparent);
         }
 
         /* Interface Overlay Layers */
@@ -197,10 +199,10 @@
         <!-- STICKY WRAPPER (Locks on screen) -->
         <div class="sticky-wrapper">
 
-            <!-- Video Element -->
             <div class="video-container">
-                <!-- Fallback to cover just in case -->
-                <video id="produto-video" preload="auto" muted playsinline>
+                <!-- Atributos cruciais para scrubbing contínuo em iOS e Chrome -->
+                <video id="produto-video" preload="auto" muted playsinline="true" webkit-playsinline="true"
+                    x-webkit-airplay="allow" disablePictureInPicture disableRemotePlayback>
                     <source src="assets/raw_files/video2.mp4" type="video/mp4">
                     Seu navegador não suporta a tag de vídeo.
                 </video>
@@ -277,6 +279,119 @@
         </div>
     </main>
 
+    <!-- SECTION 2: BENEFÍCIOS -->
+    <section id="beneficios"
+        class="relative z-20 bg-stone-100 rounded-t-[3rem] -mt-10 pt-24 pb-32 px-5 md:px-12 lg:px-20 shadow-[0_-20px_50px_rgba(28,28,28,0.1)]">
+        <div class="max-w-[1440px] mx-auto">
+
+            <!-- Header Row -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-10">
+                <div class="w-full lg:w-1/2 ui-element reveal-card">
+                    <span class="block text-[10px] font-mono uppercase tracking-[0.25em] text-stone-500 mb-4">A
+                        Experiência</span>
+                    <h2 class="text-5xl md:text-7xl font-semibold tracking-tighter leading-[0.9] text-stone-900">
+                        O que entregamos<br>
+                        <span class="text-stone-400">em cada traço</span>
+                    </h2>
+                </div>
+
+                <div class="w-full lg:w-5/12 ui-element reveal-card">
+                    <p class="text-lg text-stone-600 font-sans leading-relaxed mb-8 max-w-md">
+                        Um olhar abrangente sobre as inovações tecnológicas e ergonômicas que elevam a sua assinatura a
+                        um novo patamar de excelência.
+                    </p>
+                    <button
+                        class="px-8 py-3 border border-stone-300 text-stone-900 rounded-full text-sm font-medium hover:bg-stone-900 hover:text-white transition-colors flex items-center gap-3">
+                        <span>Descobrir Detalhes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Grid / Cards -->
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-px bg-stone-200 border border-stone-200 rounded-3xl overflow-hidden ui-element">
+
+                <!-- Card 1 (Light) -->
+                <div
+                    class="bg-white p-10 md:p-14 reveal-card hover:bg-stone-50 transition-colors group cursor-pointer flex flex-col justify-start h-full h-[320px]">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-semibold tracking-tight text-stone-900">Fluxo Contínuo</h3>
+                        <div
+                            class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center group-hover:bg-[#ccff00] transition-colors">
+                            <iconify-icon
+                                class="text-xl text-stone-900 group-hover:-rotate-45 transition-transform duration-300"
+                                icon="solar:arrow-right-linear"></iconify-icon>
+                        </div>
+                    </div>
+                    <p class="text-stone-500 leading-relaxed max-w-sm">
+                        Sistema avançado de capilaridade que garante alimentação de tinta ininterrupta, prevenindo
+                        falhas mesmo em assinaturas rápidas e cursivas.
+                    </p>
+                </div>
+
+                <!-- Card 2 (Light) -->
+                <div
+                    class="bg-white p-10 md:p-14 reveal-card hover:bg-stone-50 transition-colors group cursor-pointer flex flex-col justify-start h-full h-[320px]">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-semibold tracking-tight text-stone-900">Engenharia Leve</h3>
+                        <div
+                            class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center group-hover:bg-[#ccff00] transition-colors">
+                            <iconify-icon
+                                class="text-xl text-stone-900 group-hover:-rotate-45 transition-transform duration-300"
+                                icon="solar:arrow-right-linear"></iconify-icon>
+                        </div>
+                    </div>
+                    <p class="text-stone-500 leading-relaxed max-w-sm">
+                        Otimizamos a distribuição de peso reduzindo a fadiga da mão durante longos períodos de escrita,
+                        mantendo a sensação substancial de luxo.
+                    </p>
+                </div>
+
+                <!-- Card 3 (Dark Inverted) -->
+                <div
+                    class="bg-stone-900 p-10 md:p-14 reveal-card relative overflow-hidden group cursor-pointer flex flex-col justify-start h-full h-[320px]">
+                    <!-- Hover Glow Effect -->
+                    <div
+                        class="absolute -inset-2 bg-gradient-to-br from-[#ccff00]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl">
+                    </div>
+
+                    <div class="relative z-10 flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-semibold tracking-tight text-white">Ouro Rosé 18k</h3>
+                        <div
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center border border-stone-700 group-hover:bg-[#ccff00] transition-colors">
+                            <iconify-icon
+                                class="text-xl text-white group-hover:text-stone-900 group-hover:-rotate-45 transition-all duration-300"
+                                icon="solar:arrow-right-linear"></iconify-icon>
+                        </div>
+                    </div>
+                    <p class="relative z-10 text-stone-400 leading-relaxed max-w-sm">
+                        Pena forjada artesanalmente com liga de ouro e irídio polido à mão. Flexibilidade calibrada para
+                        responder sutilmente à pressão individual de cada escritor.
+                    </p>
+                </div>
+
+                <!-- Card 4 (Light) -->
+                <div
+                    class="bg-white p-10 md:p-14 reveal-card hover:bg-stone-50 transition-colors group cursor-pointer flex flex-col justify-start h-full h-[320px]">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-semibold tracking-tight text-stone-900">Selamento Hermético</h3>
+                        <div
+                            class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center group-hover:bg-[#ccff00] transition-colors">
+                            <iconify-icon
+                                class="text-xl text-stone-900 group-hover:-rotate-45 transition-transform duration-300"
+                                icon="solar:arrow-right-linear"></iconify-icon>
+                        </div>
+                    </div>
+                    <p class="text-stone-500 leading-relaxed max-w-sm">
+                        Tampa projetada com anel de micro-silicone que impede o ressecamento da ponta, permitindo que a
+                        caneta escreva de primeira mesmo após meses sem uso.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- Dependencies via CDN -->
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -289,14 +404,14 @@
 
             // 1. Setup Smooth Scroll (Lenis)
             const lenis = new Lenis({
-                duration: 2.0, // Aumentado para um scroll mais "flutuante" e longo
+                duration: 0.8, // Scroll normal e reativo (sem inércia pesada)
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                 direction: 'vertical',
                 gestureDirection: 'vertical',
                 smooth: true,
-                mouseMultiplier: 0.75, // Torna a rolagem no mouse mais compassada
-                smoothTouch: true, // Suaviza o toque nas telas mobile
-                touchMultiplier: 1.5,
+                mouseMultiplier: 1.0,
+                smoothTouch: true,
+                touchMultiplier: 2,
                 infinite: false,
             });
 
@@ -329,18 +444,32 @@
                         trigger: "#hero-scroll",
                         start: "top top",
                         end: "bottom bottom",
-                        scrub: 1.5, // 1.5s smoothing effect - Isso cria uma inércia que disfarça perfeitamente qualquer engasgo de loading dos frames do vídeo.
+                        scrub: 0.1, // Quase zero inércia (o vídeo segue perfeitamente a roda do mouse sem atrasos grandes)
+                        // FastScrollTrigger optimisation mode
+                        fastScrollEnd: true,
+                        preventOverlaps: true,
+                        autoKill: false
                     }
                 });
 
                 // Scrub the video time based on scroll progress
+                // Usar modifiers para evitar números com muitas casas decimais se não necessário, ou apenas deixar a GPU lidar
                 tl.fromTo(video,
                     { currentTime: 0 },
-                    { currentTime: video.duration || 1, ease: "none" }
+                    {
+                        currentTime: video.duration || 1,
+                        ease: "none",
+                        modifiers: {
+                            currentTime: function (value) {
+                                // Arredonda levemente para evitar mudanças microscópicas extremas do currentTime
+                                return Math.round(value * 100) / 100;
+                            }
+                        }
+                    }
                 );
 
                 // Parallax/Fade out effect for the texts as we scroll deep
-                gsap.to('.ui-layer', {
+                gsap.to('.ui-layer:not(#beneficios .ui-layer)', {
                     scrollTrigger: {
                         trigger: "#hero-scroll",
                         start: "top top",
@@ -363,6 +492,29 @@
             // For mobile constraints or fallback
             video.addEventListener('error', function () {
                 console.error("Erro ao carregar o vídeo. Verifique o caminho:", video.currentSrc);
+            });
+
+            // 4. Reveal Animations for Section 2 (Beneficios)
+            const revealCards = gsap.utils.toArray('.reveal-card');
+
+            revealCards.forEach(card => {
+                gsap.fromTo(card,
+                    {
+                        y: 50,
+                        opacity: 0
+                    },
+                    {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 85%", // Dispara quando o topo do cartao atinge 85% da viewport
+                            toggleActions: "play none none reverse" // Anima de idas e vindas
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 1,
+                        ease: "power3.out"
+                    }
+                );
             });
         });
     </script>
